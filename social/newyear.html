@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #050b1f;
+  font-family: 'Inter', sans-serif;
+}
+
+.banner {
+  container-type: size;
+  container-name: banner;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 120% at 12% 115%, rgba(150,60,190,.55) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 100% at 95% -10%, rgba(40,110,200,.35) 0%, transparent 60%),
+    linear-gradient(120deg, #050b1f 0%, #0c1640 55%, #170d38 100%);
+}
+.banner.clickable { cursor: pointer; }
+
+/* ---------- twinkling stars ---------- */
+.stars { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.stars i {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: .15; transform: scale(.6); }
+  50%      { opacity: 1;   transform: scale(1.4); }
+}
+
+/* ---------- fireworks canvas ---------- */
+#fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+
+/* ---------- 2027 badge ---------- */
+.year-panel {
+  position: relative; z-index: 4;
+  flex: 0 0 auto;
+  width: clamp(46px, 17cqw, 110px);
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+  border-right: 1px solid rgba(242,193,78,.25);
+}
+.year {
+  display: flex; flex-direction: column; align-items: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(15px, min(36cqh, 11cqw), 64px);
+  line-height: .85;
+  letter-spacing: .04em;
+  background: linear-gradient(110deg, #b8821f 0%, #fff3c4 35%, #f2c14e 50%, #fff3c4 65%, #b8821f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 0 7px rgba(242,193,78,.55));
+  animation: shimmer 3.6s linear infinite;
+}
+@keyframes shimmer {
+  from { background-position: 150% 0; }
+  to   { background-position: -100% 0; }
+}
+
+/* ---------- content ---------- */
+.content {
+  position: relative; z-index: 4;
+  flex: 1; min-width: 0;
+  display: flex; align-items: center;
+  padding: 0 clamp(8px, 2.6cqw, 24px);
+}
+.panel {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: clamp(6px, 2cqw, 18px);
+}
+.primary {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(1px, 2cqh, 6px);
+}
+.eyebrow {
+  font-size: clamp(6px, min(9cqh, 1.8cqw), 11px);
+  font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  color: #f2c14e;
+  line-height: 1.1;
+}
+.headline {
+  font-family: 'Fraunces', serif;
+  font-style: italic; font-weight: 500;
+  font-size: clamp(14px, min(34cqh, 8.6cqw), 52px);
+  line-height: 1.03;
+  color: #fff;
+  white-space: nowrap;
+  text-shadow: 0 2px 14px rgba(0,0,0,.55);
+}
+.headline em {
+  font-style: italic; font-weight: 600;
+  background: linear-gradient(90deg, #ffd36b, #ff6fb0 55%, #7be6ff);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.subtext {
+  font-size: clamp(6px, min(15cqh, 2.4cqw), 14px);
+  font-weight: 500;
+  color: rgba(255,255,255,.78);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  line-height: 1.2;
+}
+
+/* ---------- countdown ---------- */
+.timer {
+  flex-shrink: 0;
+  display: flex; align-items: center;
+  gap: clamp(3px, .9cqw, 8px);
+  padding-left: clamp(5px, 1.4cqw, 12px);
+  border-left: 1px solid rgba(255,255,255,.16);
+}
+.box {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center;
+  line-height: 1;
+}
+.box:not(:last-child)::after {
+  content: ':';
+  position: absolute; right: calc(-1 * clamp(3px, .9cqw, 8px) - .18em);
+  top: 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(11px, min(30cqh, 5cqw), 36px);
+  color: rgba(242,193,78,.55);
+  transform: translateX(50%);
+}
+.num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(11px, min(30cqh, 5cqw), 36px);
+  min-width: 1.15em; text-align: center;
+  color: #f2c14e;
+  text-shadow: 0 0 10px rgba(242,193,78,.4);
+  line-height: 1;
+}
+.lbl {
+  font-size: clamp(5px, min(8cqh, 1.3cqw), 9px);
+  font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.5);
+  margin-top: 2px;
+}
+
+/* ---------- after midnight ---------- */
+.party { display: none; flex-shrink: 0; align-items: center; justify-content: center;
+  font-size: clamp(16px, min(44cqh, 7cqw), 44px); line-height: 1;
+  animation: float 2.4s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-8%) rotate(6deg); } }
+.banner.is-party .timer { display: none; }
+.banner.is-party .party { display: flex; }
+
+/* ---------- responsive ---------- */
+@container banner (max-height: 100px) {
+  .eyebrow { display: none; }
+  .lbl { display: none; }
+  .primary { gap: 0; }
+}
+@container banner (max-width: 300px) {
+  .year-panel { width: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars i, .year, .party { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="banner" id="banner">
+  <div class="stars" id="stars"></div>
+  <canvas id="fx"></canvas>
+
+  <div class="year-panel">
+    <div class="year"><span>20</span><span>27</span></div>
+  </div>
+
+  <div class="content">
+    <div class="panel">
+      <div class="primary">
+        <span class="eyebrow" id="eyebrow">New Year's Eve</span>
+        <div class="headline">Happy <em>New Year</em></div>
+        <p class="subtext" id="sub">Midnight is near · cheers to new beginnings</p>
+      </div>
+
+      <div class="timer" id="timer" aria-label="Countdown to 2027">
+        <div class="box" id="bd" hidden><span class="num" id="d">00</span><span class="lbl">days</span></div>
+        <div class="box"><span class="num" id="h">00</span><span class="lbl">hrs</span></div>
+        <div class="box"><span class="num" id="m">00</span><span class="lbl">min</span></div>
+        <div class="box"><span class="num" id="s">00</span><span class="lbl">sec</span></div>
+      </div>
+      <div class="party" aria-hidden="true">🥂</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- config ---------- */
+const LINK = '';   // optional: put your click-through URL here, e.g. 'https://example.com'
+
+const banner = document.getElementById('banner');
+if (LINK) {
+  banner.classList.add('clickable');
+  banner.addEventListener('click', () => window.open(LINK, '_blank', 'noopener,noreferrer'));
+}
+
+/* ---------- countdown: midnight into Jan 1, 2027 in the viewer's local time ---------- */
+const TARGET = new Date(2027, 0, 1, 0, 0, 0).getTime();
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+let partyMode = null;
+
+function setMode(party) {
+  if (party === partyMode) return;
+  const wasCounting = partyMode === false;
+  partyMode = party;
+  banner.classList.toggle('is-party', party);
+  $('eyebrow').textContent = party ? 'January 1, 2027' : "New Year's Eve";
+  $('sub').textContent = party
+    ? '2027 is here · wishing you joy, health & new beginnings'
+    : 'Midnight is near · cheers to new beginnings';
+  if (party && wasCounting) finale();
+}
+
+function tickClock() {
+  const diff = TARGET - Date.now();
+  if (diff <= 0) { setMode(true); return; }
+  setMode(false);
+  const d = Math.floor(diff / 86400000);
+  $('bd').hidden = d === 0;
+  $('d').textContent = pad(d);
+  $('h').textContent = pad(Math.floor(diff / 3600000) % 24);
+  $('m').textContent = pad(Math.floor(diff / 60000) % 60);
+  $('s').textContent = pad(Math.floor(diff / 1000) % 60);
+}
+
+/* ---------- stars ---------- */
+const starsEl = $('stars');
+for (let i = 0; i < 22; i++) {
+  const s = document.createElement('i');
+  s.style.left = (Math.random() * 100) + '%';
+  s.style.top = (Math.random() * 100) + '%';
+  s.style.animationDuration = (1.6 + Math.random() * 2.6) + 's';
+  s.style.animationDelay = (Math.random() * 3) + 's';
+  starsEl.appendChild(s);
+}
+
+/* ---------- fireworks ---------- */
+const cv = $('fx');
+const ctx = cv.getContext('2d');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COLORS = ['#ffd36b', '#ff5fa2', '#5ee0ff', '#ffffff', '#b48cff', '#7dffb0'];
+let W = 0, H = 0, dpr = 1;
+const rockets = [], sparks = [];
+const rand = (a, b) => a + Math.random() * (b - a);
+
+function resize() {
+  const r = banner.getBoundingClientRect();
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = Math.max(1, Math.round(W * dpr));
+  cv.height = Math.max(1, Math.round(H * dpr));
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(resize).observe(banner);
+resize();
+
+function launch() {
+  rockets.push({
+    x: rand(W * 0.12, W * 0.96),
+    y: H + 2,
+    ty: rand(H * 0.12, H * 0.5),
+    v: H * rand(1.0, 1.4),
+    color: COLORS[(Math.random() * COLORS.length) | 0],
+  });
+}
+
+function explode(x, y, color) {
+  const R = Math.min(W * 0.16, H * 0.95);
+  const n = Math.round(Math.min(46, 20 + (W * H) / 2500));
+  const two = Math.random() < 0.4;
+  const color2 = COLORS[(Math.random() * COLORS.length) | 0];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + rand(-0.06, 0.06);
+    const sp = R * rand(0.55, 1.15);
+    sparks.push({
+      x, y,
+      vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+      life: rand(0.9, 1.4), max: 1.4,
+      color: two && i % 2 ? color2 : color,
+      size: rand(0.9, 1.6),
+    });
+  }
+}
+
+function finale() {
+  if (reduce) return;
+  for (let i = 0; i < 9; i++) setTimeout(launch, i * 180);
+}
+
+let nextLaunch = 0.4, last = performance.now();
+function frame(t) {
+  const dt = Math.min(0.05, (t - last) / 1000);
+  last = t;
+
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'lighter';
+
+  nextLaunch -= dt;
+  if (nextLaunch <= 0) {
+    launch();
+    const secsLeft = (TARGET - Date.now()) / 1000;
+    const frenzy = secsLeft <= 10 && secsLeft > 0;
+    nextLaunch = partyMode ? rand(0.5, 1.0) : frenzy ? rand(0.2, 0.5) : rand(1.3, 2.4);
+  }
+
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+    r.y -= r.v * dt;
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(r.x, r.y, 1.2, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = r.color; ctx.globalAlpha = 0.5; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.lineTo(r.x, r.y + H * 0.12); ctx.stroke();
+    ctx.globalAlpha = 1;
+    if (r.y <= r.ty) { explode(r.x, r.y, r.color); rockets.splice(i, 1); }
+  }
+
+  const drag = Math.pow(0.35, dt), g = H * 0.35;
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const p = sparks[i];
+    p.life -= dt;
+    if (p.life <= 0) { sparks.splice(i, 1); continue; }
+    p.vx *= drag; p.vy = p.vy * drag + g * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    ctx.globalAlpha = Math.min(1, p.life / p.max * 1.6);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, 6.283); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+
+tickClock();
+setInterval(tickClock, 1000);
+if (!reduce) requestAnimationFrame(frame);
+</script>
+</body>
+</html>
